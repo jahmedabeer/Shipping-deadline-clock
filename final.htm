@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping Deadline Clock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            width: 90%;
+            max-width: 500px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .shipping-message {
+            font-size: 18px;
+            margin: 15px 0;
+            color: #333;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .explanatory-text {
+            font-size: 14px;
+            margin: 15px 0;
+            color: #666;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        label {
+            font-size: 14px;
+            color: #555;
+        }
+        
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Shipping Deadline Clock</h1>
+        
+        <div id="shipping-message" class="shipping-message">
+            Calculating shipping time...
+        </div>
+        
+        <p class="explanatory-text">
+            Based on Australia/Sydney timezone. Shipping available on business days only.
+        </p>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="cutoff-time">Cutoff Time (24-hour format, e.g., 12:00)</label>
+                <input type="time" id="cutoff-time" value="12:00">
+            </div>
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="force-tomorrow-shipping">
+                    Always ship tomorrow (disable same-day shipping)
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Day.js Library and Plugins -->
+    <script src="https://cdn.jsdelivr.net/combine/npm/dayjs@1.11.7/dayjs.min.js,npm/dayjs@1.11.7/plugin/utc.min.js,npm/dayjs@1.11.7/plugin/timezone.min.js"></script>
+    <!-- Shipping Deadline Clock Script -->
+    <script src="final.js"></script>
+</body>
+</html>
